@@ -1,0 +1,1 @@
+A helper library providing tools for communicating with an AnimatedLEDStripServer.
