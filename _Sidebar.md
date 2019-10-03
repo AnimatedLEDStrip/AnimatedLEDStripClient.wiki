@@ -1,2 +1,0 @@
-- [Home](https://github.com/AnimatedLEDStrip/AnimatedLEDStripClient/wiki)
-- [AnimationSenderFactory and AnimationSenders](AnimationSenderFactory)
