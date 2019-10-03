@@ -1,3 +1,5 @@
+An `AnimationSender` connects to a specified IP and port and can send `AnimationData` instances to the `AnimatedLEDStripServer` at that IP.
+
 ## Starting an `AnimationSender`
 Once your `AnimationSender` has been created by the [`AnimationSenderFactory`](AnimationSenderFactory), now you have to call that instance's `start()` method to start the connection. This will create a new coroutine that will connect to the server.
 
