@@ -1,3 +1,6 @@
-A helper library providing tools for communicating with an AnimatedLEDStripServer, including:
-- The [`AnimationSenderFactory`](AnimationSenderFactory) object for creating connections with the server
-- `AnimationData.send()`, an extension method for sending an `AnimationData` instance to the server
+The AnimatedLEDStripClient set of libraries are meant to provide tools for communicating with an AnimatedLEDStripServer.
+Each library contains an `AnimationSender` that is used to send and receive data from the server.
+
+Currently, the following languages are supported:
+- [Kotlin (and Java)]("Kotlin-(and-Java)")
+- [C++](C++)
