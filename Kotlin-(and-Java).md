@@ -45,7 +45,7 @@ sender.setIPAddress("10.0.0.254")
 
 ## Sending Data
 There are two ways to send animation data using an `AnimationSender`.
-The easiest way is to call the `AnimationData.send()` extension function also defined in this library.
+The easiest way is to call the `AnimationData.send()` extension function also defined in the library.
 `send()` takes one optional argument: an `AnimationSender` which will be used to send the data.
 If no `AnimationSender` is specified, `send()` will use the [default sender](#default-animationsender) as specified by the `AnimationSenderFactory`.
 
