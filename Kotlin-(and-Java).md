@@ -23,18 +23,15 @@ There are two ways to send animation data using an `AnimationSender`. The easies
 The other way to send data would be to call the `AnimationSender`'s `send()` method directly, with an `AnimationData` instance to be sent to the server.
 
 ## Receiving Data
-The Kotlin library uses callbacks to allow you to specify what to do with data that is received.
+The Kotlin library uses callbacks that run custom lambdas to allow you to specify what to do with data that is received.
 
-### Callbacks
-The `AnimationSender` class allows for custom lambdas to be run at specified times during the `AnimationSender`'s lifetime.
-
-#### OnReceive
+### OnReceive
 The `onReceive` callback is called whenever the sender receives an `AnimationData` instance from the server. The `AnimationData` instance is passed to your callback. Use the `onNewAnimation` and `onEndAnimation` callbacks if you want to separate out `ENDANIMATION`s from regular animations. Runs before the `onNewAnimation` and `onEndAnimation` callbacks.
 
-#### OnNewAnimation
+### OnNewAnimation
 The `onNewAnimation` callback is called whenever the sender receives an `AnimationData` instance from the server whose animation is not `ENDANIMATION`. The `AnimationData` instance is passed to your callback. Runs after the `onReceive` callback.
 
-#### OnEndAnimation
+### OnEndAnimation
 The `onEndAnimation` callback is called whenever the sender receives an `AnimationData` instance from the server whose animation is `ENDANIMATION`. The `AnimationData` instance is passed to your callback. Runs after the `onReceive` callback.
 
 ## Other Callbacks
