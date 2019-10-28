@@ -5,40 +5,114 @@ An `AnimationSender` is created by calling `AnimationSenderFactory.create()`. `c
 - `port`: The port that the client should connect to (defaults to `5`)
 - `connectAttemptLimit`: Specify how many times the client should try to connect/reconnect to the server before giving up (defaults to `5`)
 
+```kt
+var sender = AnimationSenderFactory.create(ipAddress = "10.0.0.254", port = 5, connectAttemptLimit = 5)
+```
+
 ### Default `AnimationSender`
-The `AnimationSenderFactory` object can store a reference to an `AnimationSender` to use as the default sender if no other sender is specified. This is used by the [`AnimationData.send()`](#sending-data) extension function. To specify an `AnimationSender` as the default sender, call `setAsDefaultSender()` on that instance.
+The `AnimationSenderFactory` object can store a reference to an `AnimationSender` to use as the default sender if no other sender is specified.
+This is used by the [`AnimationData.send()`](#sending-data) extension function.
+To specify an `AnimationSender` as the default sender, call `setAsDefaultSender()` on that instance.
+
+```kt
+sender.setAsDefaultSender()
+```
 
 ## Starting an `AnimationSender`
 Once your `AnimationSender` has been created by the `AnimationSenderFactory`, now you have to call that instance's `start()` method to start the connection. A new coroutine will be created to connect to the server and then listen for messages.
 
+```kt
+sender.start()
+```
+
 ## Stopping an `AnimationSender`
 To stop a sender and disconnect it from the server, call the `end()` method on the `AnimationSender` instance.
+
+```kt
+sender.end()
+```
 
 ## `setIPAddress()`
 The `setIPAddress` method will first disconnect the sender from the server it is connected to, change the IP address, and then attempt to connect to the server at the new IP.
 
+```kt
+sender.setIPAddress("10.0.0.254")
+```
+
 ## Sending Data
-There are two ways to send animation data using an `AnimationSender`. The easiest way is to call the `AnimationData.send()` extension function also defined in this library. `send()` takes one optional argument: an `AnimationSender` which will be used to send the data. If no `AnimationSender` is specified, `send()` will use the [default sender](#default-animationsender) as specified by the `AnimationSenderFactory`.
+There are two ways to send animation data using an `AnimationSender`.
+The easiest way is to call the `AnimationData.send()` extension function also defined in this library.
+`send()` takes one optional argument: an `AnimationSender` which will be used to send the data.
+If no `AnimationSender` is specified, `send()` will use the [default sender](#default-animationsender) as specified by the `AnimationSenderFactory`.
+
+```kt
+val data = AnimationData()
+data.send()        // Send with default sender
+data.send(sender)  // Send with a specified sender
+```
 
 The other way to send data would be to call the `AnimationSender`'s `send()` method directly, with an `AnimationData` instance to be sent to the server.
+
+```kt
+sender.send(data)
+```
 
 ## Receiving Data
 The Kotlin library uses callbacks that run custom lambdas to allow you to specify what to do with data that is received.
 
 ### OnReceive
-The `onReceive` callback is called whenever the sender receives an `AnimationData` instance from the server. The `AnimationData` instance is passed to your callback. Use the `onNewAnimation` and `onEndAnimation` callbacks if you want to separate out `ENDANIMATION`s from regular animations. Runs before the `onNewAnimation` and `onEndAnimation` callbacks.
+The `onReceive` callback is called whenever the sender receives an `AnimationData` instance from the server.
+The `AnimationData` instance is passed to your callback.
+Use the `onNewAnimation` and `onEndAnimation` callbacks if you want to separate out `ENDANIMATION`s from regular animations.
+Runs before the `onNewAnimation` and `onEndAnimation` callbacks.
+
+```kt
+sender.setOnReceiveCallback { data: AnimationData ->
+    // Your code here
+}
+```
 
 ### OnNewAnimation
-The `onNewAnimation` callback is called whenever the sender receives an `AnimationData` instance from the server whose animation is not `ENDANIMATION`. The `AnimationData` instance is passed to your callback. Runs after the `onReceive` callback.
+The `onNewAnimation` callback is called whenever the sender receives an `AnimationData` instance from the server whose animation is not `ENDANIMATION`.
+The `AnimationData` instance is passed to your callback.
+Runs after the `onReceive` callback.
+
+```kt
+sender.setOnNewAnimationCallback { data: AnimationData ->
+    // Your code here
+}
+```
 
 ### OnEndAnimation
-The `onEndAnimation` callback is called whenever the sender receives an `AnimationData` instance from the server whose animation is `ENDANIMATION`. The `AnimationData` instance is passed to your callback. Runs after the `onReceive` callback.
+The `onEndAnimation` callback is called whenever the sender receives an `AnimationData` instance from the server whose animation is `ENDANIMATION`.
+The `AnimationData` instance is passed to your callback.
+Runs after the `onReceive` callback.
+
+```kt
+sender.setOnEndAnimationCallback { data: AnimationData ->
+    // Your code here
+}
+```
 
 ## Other Callbacks
 The Kotlin library also includes callbacks for events such as connections or disconnections from the server.
 
 ### OnConnect
-The `onConnect` callback is called when the sender successfully connects to the server. The IP that you just connected to is passed to your callback as a String.
+The `onConnect` callback is called when the sender successfully connects to the server.
+The IP that you just connected to is passed to your callback as a String.
+
+```kt
+sender.setOnConnectCallback { ip: String ->
+    // Your code here
+}
+```
 
 ### OnDisconnect
-The `onDisconnect` callback is called when the sender loses connection to the server. The IP that just disconnected is passed to your callback as a String.
+The `onDisconnect` callback is called when the sender loses connection to the server.
+The IP that just disconnected is passed to your callback as a String.
+
+```kt
+sender.setOnDisconnectCallback { ip: String ->
+    // Your code here
+}
+```
