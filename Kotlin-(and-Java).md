@@ -17,7 +17,7 @@ To stop a sender and disconnect it from the server, call the `end()` method on t
 ## `setIPAddress()`
 The `setIPAddress` method will first disconnect the sender from the server it is connected to, change the IP address, and then attempt to connect to the server at the new IP.
 
-## Sending data
+## Sending Data
 There are two ways to send animation data using an `AnimationSender`. The easiest way is to call the `AnimationData.send()` extension function also defined in this library. `send()` takes one optional argument: an `AnimationSender` which will be used to send the data. If no `AnimationSender` is specified, `send()` will use the [default sender](#default-animationsender) as specified by the `AnimationSenderFactory`.
 
 The other way to send data would be to call the `AnimationSender`'s `send()` method directly, with an `AnimationData` instance to be sent to the server.
