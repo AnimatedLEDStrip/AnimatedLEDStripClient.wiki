@@ -9,7 +9,8 @@ An `AnimationSender` is created by calling `AnimationSenderFactory.create()`. `c
 var sender = AnimationSenderFactory.create(
                  ipAddress = "10.0.0.254",
                  port = 5,
-                 connectAttemptLimit = 5)
+                 connectAttemptLimit = 5
+             )
 ```
 
 ### Default `AnimationSender`
