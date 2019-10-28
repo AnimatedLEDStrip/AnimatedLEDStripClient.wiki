@@ -1,7 +1,7 @@
 ## Creating an `AnimationSender`
 The `AnimationSenderFactory` object is used to create `AnimationSender` instances.
 An `AnimationSender` is created by calling `AnimationSenderFactory.create()`. `create` takes three optional arguments:
-- `ipAddress`: The IP that the client should connect to (defaults to `10.0.0.254`)
+- `ipAddress`: The IP address of the server (defaults to `10.0.0.254`)
 - `port`: The port that the client should connect to (defaults to `5`)
 - `connectAttemptLimit`: Specify how many times the client should try to connect/reconnect to the server before giving up (defaults to `5`)
 
