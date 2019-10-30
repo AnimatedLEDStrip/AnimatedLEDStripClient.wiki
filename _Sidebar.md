@@ -3,3 +3,4 @@
 - Languages
   - [C++](Cpp)
   - [Kotlin (and Java)](Kotlin-\(and-Java\))
+  - [Python 3](Python-3)
