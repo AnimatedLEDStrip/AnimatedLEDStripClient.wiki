@@ -1,7 +1,7 @@
 ## Creating an `AnimationSender`
 An `AnimationSender` is constructed with two arguments:
 - `host`: The IP address of the server (as a c-style string)
-- `port`: The port that the client should connect to (as an int)
+- `port`: The port that the client should connect to (as an `int`)
 
 ```c++
 AnimationSender sender("10.0.0.254", 5);
