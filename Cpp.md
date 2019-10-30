@@ -19,10 +19,10 @@ To stop the `AnimationSender`, call its `end()` method.
 An animation can be sent to the server by creating an instance of the `AnimationData` struct, then calling `sendAnimation` with the struct as the argument.
 
 ```c++
-AnimationData data;
 ColorContainer color;
 color.addColor(0xFF);
 
+AnimationData data;
 data.addColor(color);
 sender.sendAnimation(data);
 ```
