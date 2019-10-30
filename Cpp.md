@@ -13,7 +13,7 @@ An `AnimationSender` is started by calling the `start()` method on the instance.
 
 ## Stopping the `AnimationSender`
 To stop the `AnimationSender`, call its `end()` method.
-`start()` will return `0` if the disconnection is successful, `-1` if there is an error.
+`end()` will return `0` if the disconnection is successful, `-1` if there is an error.
 
 ## Sending Data
 An animation can be sent to the server by creating an instance of the `AnimationData` struct, then calling `sendAnimation` with the struct as the argument.
