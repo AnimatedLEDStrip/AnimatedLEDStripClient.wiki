@@ -1,6 +1,6 @@
 - [Home](https://github.com/AnimatedLEDStrip/AnimatedLEDStripClient/wiki)
 - [AnimationSender](animationsender)
 - Languages
-  - [C++](Cpp)
   - [Kotlin (and Java)](Kotlin-\(and-Java\))
+  - [C++](Cpp)
   - [Python 3](Python-3)
