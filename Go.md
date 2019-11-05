@@ -23,7 +23,8 @@ An animation can be sent to the server by creating an instance of the `Animation
 color := ColorContainer{}
 color.AddColor(0xFF)
 
-data := AnimationData()        // Note that this is a function call that returns an animationData struct pointer
+data := AnimationData()        // Note that this is a function call 
+                               // that returns an animationData struct pointer
 data.AddColor(&color)
 
 sender.SendAnimation(data)
