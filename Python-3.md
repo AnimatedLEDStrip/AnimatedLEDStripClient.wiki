@@ -1,7 +1,7 @@
 ## Creating an `AnimationSender`
 An `AnimationSender` is constructed with two arguments:
 - `ip_address`: The IP address of the server (as a string)
-- `port_num`: The port that the client should connect to (as an int)
+- `port_num`: The port that the client should connect to (as an integer)
 
 ```py
 sender = AnimationSender("10.0.0.254", 5)
@@ -27,11 +27,19 @@ An animation can be sent to the server by creating an instance of the `Animation
 ```py
 color = ColorContainer()
 color.add_color(0xFF)
+color.add_color(0xFF00)
 
 data = AnimationData()
 data.add_color(color)
+
 sender.send_animation(data)
 ```
+
+#### `AnimationData` type notes
+The Python library uses the following values for `animation`, `continuous` and `direction`:
+- `animation`: `Animation.COLOR`, `Animation.ALTERNATE`, `Animation.RIPPLE`, etc.
+- `continuous`: `None`, `True`, `False`
+- `direction`: `Direction.FORWARD`, `Direction.BACKWARD`
 
 ## Receiving Data
 Currently the Python library only supports sending data.
