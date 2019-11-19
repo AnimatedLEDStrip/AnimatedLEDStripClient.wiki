@@ -31,7 +31,6 @@ var cc = ColorContainer()
   ..addColor(0xFF00);
 
 var data = AnimationData()
-  ..animation = Animation.RIPPLE
   ..addColor(cc);
 
 sender.sendAnimation(data);
