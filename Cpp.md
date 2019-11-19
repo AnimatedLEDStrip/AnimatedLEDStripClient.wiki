@@ -32,9 +32,6 @@ cc.addColor(0xFF);
 cc.addColor(0xFF00);
 
 AnimationData data;
-data.setAnimation(RIPPLE);
-data.setContinuous(NONCONTINUOUS);
-data.setDirection(BACKWARD);
 data.addColor(cc);
 
 sender.sendAnimation(data);
