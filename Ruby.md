@@ -30,8 +30,6 @@ cc.add_color 0xFF
 cc.add_color 0xFF00
 
 data = AnimationData.new
-data.animation = Animation::ALTERNATE
-data.direction = Direction::BACKWARD
 data.add_color cc
 
 sender.send_animation data
