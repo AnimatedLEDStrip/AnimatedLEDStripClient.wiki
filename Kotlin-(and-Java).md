@@ -50,7 +50,9 @@ The easiest way is to call the `AnimationData.send()` extension function also de
 If no `AnimationSender` is specified, `send()` will use the [default sender](#default-animationsender) as specified by the `AnimationSenderFactory`.
 
 ```kt
-val data = AnimationData()
+val cc = ColorContainer(0xFF, 0xFF00)
+val data = AnimationData().addColor(cc)
+
 data.send()        // Send with default sender
 data.send(sender)  // Send with a specified sender
 ```
@@ -60,6 +62,12 @@ The other way to send data would be to call the `AnimationSender`'s `send()` met
 ```kt
 sender.send(data)
 ```
+
+#### `AnimationData` type notes
+The Kotlin/Java library uses the following values for `animation`, `continuous` and `direction`:
+- `animation`: `Animation.COLOR`, `Animation.ALTERNATE`, `Animation.RIPPLE`, etc.
+- `continuous`: `null`, `true`, `false`
+- `direction`: `Direction.FORWARD`, `Direction.BACKWARD`
 
 ## Receiving Data
 The Kotlin library uses callbacks that run custom lambdas to allow you to specify what to do with data that is received.
