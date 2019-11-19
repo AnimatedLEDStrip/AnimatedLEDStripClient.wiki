@@ -38,8 +38,6 @@ cc.AddColor(0xFF00)
 
 data := AnimationData()        // Note that this is a function call 
                                // that returns an animationData struct pointer
-data.SetAnimation(ALTERNATE)
-data.SetDirection(BACKWARD)
 data.AddColor(&cc)
 
 sender.SendAnimation(data)
