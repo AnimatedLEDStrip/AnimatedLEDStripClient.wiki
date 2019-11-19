@@ -37,5 +37,11 @@ var data = AnimationData()
 sender.sendAnimation(data);
 ```
 
+#### `AnimationData` type notes
+The Dart library uses the following values for `animation`, `continuous` and `direction`:
+- `animation`: `Animation.COLOR`, `Animation.ALTERNATE`, `Animation.RIPPLE`, etc.
+- `continuous`: `null`, `true`, `false`
+- `direction`: `Direction.FORWARD`, `Direction.BACKWARD`
+
 ## Receiving Data
 Currently the Dart library only supports sending data.
