@@ -3,7 +3,7 @@
 - Languages
   - [Kotlin (and Java)](Kotlin-\(and-Java\))
   - [C++](Cpp)
+  - [Dart](Dart)
   - [Go](Go)
   - [Python 3](Python-3)
   - [Ruby](Ruby)
-  - [Dart](Dart)
