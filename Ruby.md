@@ -37,5 +37,11 @@ data.add_color cc
 sender.send_animation data
 ```
 
+#### `AnimationData` type notes
+The Ruby library uses the following values for `animation`, `continuous` and `direction`:
+- `animation`: `Animation::COLOR`, `Animation::ALTERNATE`, `Animation::RIPPLE`, etc.
+- `continuous`: `nil`, `true`, `false`
+- `direction`: `Direction::FORWARD`, `Direction::BACKWARD`
+
 ## Receiving Data
 Currently the Ruby library only supports sending data.
