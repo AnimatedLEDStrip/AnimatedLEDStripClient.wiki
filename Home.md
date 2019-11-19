@@ -4,5 +4,7 @@ Each library contains an `AnimationSender` that is used to send and receive data
 Currently, the following languages are supported:
 - [Kotlin (and Java)](Kotlin-\(and-Java\))
 - [C++](Cpp)
+- [Dart](Dart)
 - [Go](Go)
 - [Python 3](Python-3)
+- [Ruby](Ruby)
