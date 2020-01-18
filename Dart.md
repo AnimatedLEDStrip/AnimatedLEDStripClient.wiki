@@ -43,4 +43,18 @@ The Dart library uses the following values for `animation`, `continuous` and `di
 - `direction`: `Direction.FORWARD`, `Direction.BACKWARD`
 
 ## Receiving Data
-Currently the Dart library only supports sending data.
+Received animations are saved to `running_animations`, which is a `RunningAnimationMap` (which is a thread-safe map).
+
+To retrieve an animation, use
+```dart
+var anim = await sender.running_animations.get(ID);
+```
+where `ID` is the string ID of the animation.
+
+To get a list of all animation IDs, use
+```dart
+var ids = await sender.running_animations.ids();
+```
+
+Currently, animations are not removed when an `ENDANIMATION` signal is received.
+This will be added in a future update.
