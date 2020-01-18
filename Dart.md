@@ -1,3 +1,5 @@
+[![pub package](https://img.shields.io/pub/v/animatedledstripclient.svg)](https://pub.dev/packages/animatedledstripclient)
+
 ## Creating an `AnimationSender`
 An `AnimationSender` is constructed with two arguments:
 - `host`: The IP address of the server (as a string)
