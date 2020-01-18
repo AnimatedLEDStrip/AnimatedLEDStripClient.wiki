@@ -71,6 +71,7 @@ The Kotlin/Java library uses the following values for `animation`, `continuous` 
 
 ## Receiving Data
 Received animations are saved to the `runningAnimations` map and removed when an `ENDANIMATION` is received for that animation.
+
 In addition, the Kotlin library uses callbacks that run custom lambdas to allow you to specify what to do with data that is received.
 
 ### OnReceive
