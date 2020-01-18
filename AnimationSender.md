@@ -6,4 +6,4 @@ The sender includes features such as:
 - Receiving information about the strip the server is controlling*
 - Callbacks for major events*
 
-_* Kotlin/Java only_
+_* Not supported by all libraries_
