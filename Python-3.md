@@ -1,3 +1,5 @@
+[![PyPI](https://img.shields.io/pypi/v/animatedledstrip-client.svg)](https://pypi.python.org/pypi/animatedledstrip-client)
+
 ## Creating an `AnimationSender`
 An `AnimationSender` is constructed with two arguments:
 - `ip_address`: The IP address of the server (as a string)
