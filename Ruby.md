@@ -1,3 +1,5 @@
+[![Gem Version](https://badge.fury.io/rb/animatedledstrip-client.svg)](https://badge.fury.io/rb/animatedledstrip-client)
+
 ## Creating an `AnimationSender`
 An `AnimationSender` is constructed with two arguments:
 - `host`: The IP address of the server (as a string)
