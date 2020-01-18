@@ -1,3 +1,5 @@
+[![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.github.animatedledstrip/animatedledstrip-client/badge.svg)](https://maven-badges.herokuapp.com/maven-central/io.github.animatedledstrip/animatedledstrip-client)
+
 ## Creating an `AnimationSender`
 The `AnimationSenderFactory` object is used to create `AnimationSender` instances.
 An `AnimationSender` is created by calling `AnimationSenderFactory.create()`. `create` takes three optional arguments:
