@@ -50,4 +50,15 @@ The Go library uses the following values for `animation`, `continuous` and `dire
 - `direction`: `FORWARD`, `BACKWARD`
 
 ## Receiving Data
-Currently the Go library only supports sending data.
+Received animations are saved to `RunningAnimations`, which is a `RunningAnimationMap` (which is a thread-safe map).
+
+To retrieve an animation, use
+```go
+sender.RunningAnimations.Load(ID)
+```
+where `ID` is the string ID of the animation.
+
+To get a list of all animation IDs, use
+```go
+ids := sender.RunningAnimations.Keys()
+```
